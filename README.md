@@ -2,6 +2,8 @@
 
 Paste a **YouTube / Spotify / Apple Music** link → get a practice-room stem console:
 
+![StemStage player — per-stem knobs, section & chord strips, waveform lanes](docs/screenshot.jpg)
+
 - **Stem mixer** — per-instrument volume faders with mute/solo (vocals, drums, bass, guitar, piano, other)
 - **Synced lyrics** — Apple-Music-style auto-scrolling lyrics that follow playback (click a line to seek)
 - **Chords** — auto-detected from the audio, shown on a scrolling ribbon + big "now playing" chord

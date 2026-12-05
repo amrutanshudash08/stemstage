@@ -1,0 +1,12 @@
+{
+  "name": "stemstage-desktop",
+  "version": "0.1.0",
+  "description": "StemStage — on-device stem splitter (desktop)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.2.0"
+  }
+}

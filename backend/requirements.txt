@@ -1,0 +1,31 @@
+# StemStage backend — Python 3.12
+#
+# PyTorch is NOT listed here: install it first, matched to your machine, from the
+# official index (see README "Install torch" step), e.g. for an NVIDIA GPU (CUDA 12.6):
+#   pip install torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cu126
+# CPU-only (slower stem separation, several minutes/song):
+#   pip install torch torchaudio torchcodec
+#
+# Then:  pip install -r requirements.txt
+
+# Web server
+fastapi==0.139.0
+uvicorn==0.51.0
+python-multipart==0.0.32
+httpx==0.28.1
+pydantic==2.13.4
+
+# Audio analysis + ML
+demucs==4.0.1
+librosa==0.11.0
+soundfile==0.14.0
+numpy==2.4.6
+scipy==1.18.0
+faster-whisper==1.2.1
+
+# Download + metadata + romanization
+yt-dlp==2026.7.4
+Unidecode==1.4.0
+
+# Serverless GPU deploy (optional — only needed for backend/modal_app.py):
+#   pip install modal

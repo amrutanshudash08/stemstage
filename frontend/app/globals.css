@@ -1,0 +1,683 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #000000;
+  --panel: #121212;
+  --panel-2: #1a1a1a;
+  --elev: #242424;
+  --elev-2: #2a2a2a;
+  --border: #2a2a2a;
+  --accent: #1db954;
+  --accent-2: #1ed760;
+  --text: #ffffff;
+  --text-2: #b3b3b3;
+  --text-3: #7f7f7f;
+  --text-4: #565656;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-inter), -apple-system, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: -0.011em;
+  overflow-x: hidden;
+}
+
+/* Display font for headings / track titles (Circular-ish) */
+.font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Scrollbar — thin, Spotify style */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #3f3f3f;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #575757;
+  background-clip: content-box;
+}
+
+/* Panels */
+.panel {
+  background: var(--panel);
+  border-radius: 12px;
+}
+.panel-hover {
+  transition: background 0.2s ease;
+}
+.panel-hover:hover {
+  background: var(--panel-2);
+}
+
+/* Cards (library grid) */
+.card {
+  background: var(--panel);
+  border-radius: 10px;
+  transition: background 0.25s ease;
+}
+.card:hover {
+  background: var(--elev);
+}
+
+/* Primary pill button (Spotify green) */
+.btn-accent {
+  background: var(--accent);
+  color: #000;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: none;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--accent-2);
+  transform: scale(1.04);
+}
+.btn-accent:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.btn-accent:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Ghost pill */
+.btn-ghost {
+  background: transparent;
+  color: var(--text-2);
+  border: 1px solid #555;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+.btn-ghost:hover {
+  border-color: #fff;
+  color: #fff;
+  transform: scale(1.03);
+}
+
+/* Toggle pills (view switches) */
+.pill {
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 16px;
+  background: var(--elev);
+  color: var(--text-2);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.pill:hover {
+  background: var(--elev-2);
+  color: var(--text);
+}
+.pill.on {
+  background: #fff;
+  color: #000;
+}
+
+/* ============================================================
+   Premium frosted panels — Apple Music vibrancy
+   ============================================================ */
+.glass-panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.062), rgba(255, 255, 255, 0.022));
+  backdrop-filter: blur(34px) saturate(180%);
+  -webkit-backdrop-filter: blur(34px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 18px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.11),
+    0 16px 44px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* small-caps section label */
+.side-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+/* Sidebar rows */
+.side-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
+  border-radius: 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.22s ease, transform 0.18s ease;
+}
+.side-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+.side-row:active {
+  transform: scale(0.985);
+}
+.side-row.active {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.135), rgba(255, 255, 255, 0.045));
+}
+/* accent bar on the selected row */
+.side-row.active::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 58%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0.45));
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* artwork tile: rounded, ringed, with depth */
+.art-tile {
+  border-radius: 9px;
+  overflow: hidden;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+/* icon-only circular button that fades in on row hover */
+.row-action {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+.side-row:hover .row-action {
+  opacity: 1;
+}
+.row-action:hover {
+  background: rgba(255, 69, 58, 0.9);
+  color: #fff;
+}
+
+/* Entrance animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Loading shimmer block */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background: linear-gradient(90deg, #121212 25%, #1f1f1f 50%, #121212 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+/* Processing-stage glow (kept from v1 — loading screens stay) */
+@keyframes stageGlow {
+  0%, 100% {
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.25), 0 0 18px rgba(30, 215, 96, 0.2);
+    opacity: 0.92;
+  }
+  50% {
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.55), 0 0 30px rgba(30, 215, 96, 0.45);
+    opacity: 1;
+  }
+}
+.stage-glow {
+  animation: stageGlow 2.2s ease-in-out infinite;
+}
+.stage-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+  animation: stageGlow 1.6s ease-in-out infinite;
+}
+
+/* Siri-style glowing orb loader (kept) */
+.siri-orb {
+  position: relative;
+  width: 132px;
+  height: 132px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, #0a2616 0%, #041209 60%, #010603 100%);
+  box-shadow:
+    0 0 60px -6px rgba(30, 215, 96, 0.45),
+    0 0 120px -20px rgba(10, 132, 255, 0.3),
+    inset 0 0 28px rgba(0, 0, 0, 0.7);
+  animation: siriBreathe 4.5s ease-in-out infinite;
+}
+.siri-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.55),
+    inset 0 0 22px rgba(120, 255, 170, 0.3),
+    inset 0 -10px 30px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  z-index: 3;
+}
+.siri-orb__inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: siriRotate 14s linear infinite;
+}
+.siri-blob {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: 16px;
+  left: 16px;
+  border-radius: 50%;
+  filter: blur(13px) saturate(135%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.siri-blob--1 {
+  background: radial-gradient(circle, #1ed760 0%, rgba(30, 215, 96, 0) 66%);
+  animation: siriB1 4.6s ease-in-out infinite;
+}
+.siri-blob--2 {
+  background: radial-gradient(circle, #2d7fff 0%, rgba(45, 127, 255, 0) 66%);
+  animation: siriB2 5.7s ease-in-out infinite;
+}
+.siri-blob--3 {
+  background: radial-gradient(circle, #b3ff66 0%, rgba(179, 255, 102, 0) 68%);
+  animation: siriB3 6.8s ease-in-out infinite;
+}
+.siri-blob--4 {
+  background: radial-gradient(circle, #2de0b0 0%, rgba(45, 224, 176, 0) 64%);
+  animation: siriB4 5.2s ease-in-out infinite;
+}
+@keyframes siriBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+@keyframes siriRotate {
+  to { transform: rotate(360deg); }
+}
+@keyframes siriB1 {
+  0%, 100% { transform: translate(-8px, -6px) scale(1); }
+  33% { transform: translate(22px, 14px) scale(1.25); }
+  66% { transform: translate(6px, 26px) scale(0.85); }
+}
+@keyframes siriB2 {
+  0%, 100% { transform: translate(14px, 8px) scale(1.1); }
+  33% { transform: translate(-12px, 20px) scale(0.85); }
+  66% { transform: translate(20px, -10px) scale(1.3); }
+}
+@keyframes siriB3 {
+  0%, 100% { transform: translate(8px, 18px) scale(0.9); }
+  33% { transform: translate(-16px, -8px) scale(1.2); }
+  66% { transform: translate(18px, 6px) scale(1); }
+}
+@keyframes siriB4 {
+  0%, 100% { transform: translate(-10px, 12px) scale(1.15); }
+  33% { transform: translate(16px, -12px) scale(0.9); }
+  66% { transform: translate(-6px, -16px) scale(1.25); }
+}
+
+/* ============================================================
+   Mixer faders — Spotify-green fill, thumb appears on hover
+   ============================================================ */
+.fader {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: linear-gradient(
+    to right,
+    var(--col, #fff) 0%,
+    var(--col, #fff) var(--fill, 80%),
+    rgba(255, 255, 255, 0.14) var(--fill, 80%)
+  );
+  outline: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+.fader:hover,
+.fader:focus-visible {
+  filter: brightness(1.18);
+}
+.fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.fader:hover::-webkit-slider-thumb,
+.fader:focus-visible::-webkit-slider-thumb {
+  opacity: 1;
+}
+.fader:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.fader::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+.fader:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ============================================================
+   Mixer channel strips
+   ============================================================ */
+.strip {
+  position: relative;
+  border-radius: 14px;
+  padding: 11px 12px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.026));
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.18s ease;
+}
+.strip:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.038));
+  transform: translateY(-1px);
+}
+.strip.off {
+  opacity: 0.45;
+}
+
+/* instrument icon tile, tinted per stem */
+.strip-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex: 0 0 auto;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+
+/* M / S segmented toggles */
+.seg {
+  width: 25px;
+  height: 23px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: none;
+  cursor: pointer;
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+.seg:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.seg.on-m {
+  background: linear-gradient(180deg, #ff6b6b, #e0413d);
+  color: #fff;
+  box-shadow: 0 3px 10px -2px rgba(224, 65, 61, 0.7);
+}
+.seg.on-s {
+  background: linear-gradient(180deg, #7fe3a8, #1ed760);
+  color: #04240f;
+  box-shadow: 0 3px 10px -2px rgba(30, 215, 96, 0.65);
+}
+
+/* ============================================================
+   Stem loader — animated equaliser (replaces the spinning orb)
+   ============================================================ */
+@keyframes eqBar {
+  0%, 100% { transform: scaleY(0.28); }
+  50% { transform: scaleY(1); }
+}
+.eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 46px;
+}
+.eq > span {
+  display: block;
+  width: 5px;
+  height: 100%;
+  border-radius: 99px;
+  transform-origin: bottom center;
+  background: linear-gradient(180deg, #ffffff, rgba(255, 255, 255, 0.4));
+  animation: eqBar 1.05s ease-in-out infinite;
+}
+.eq > span:nth-child(1) { animation-delay: 0s;     opacity: 0.75; }
+.eq > span:nth-child(2) { animation-delay: 0.12s;  opacity: 0.9; }
+.eq > span:nth-child(3) { animation-delay: 0.26s; }
+.eq > span:nth-child(4) { animation-delay: 0.09s; }
+.eq > span:nth-child(5) { animation-delay: 0.33s;  opacity: 0.9; }
+.eq > span:nth-child(6) { animation-delay: 0.19s;  opacity: 0.75; }
+
+@keyframes haloPulse {
+  0%, 100% { opacity: 0.28; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.12); }
+}
+.loader-halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 68%);
+  filter: blur(22px);
+  animation: haloPulse 2.6s ease-in-out infinite;
+}
+
+/* ============================================================
+   Lyrics — Apple Music style: huge, bold, blurred-cover backdrop
+   ============================================================ */
+.lyric-line {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0.5rem 1.25rem;
+  border-radius: 14px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  color: rgba(255, 255, 255, 0.32);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transform-origin: left center;
+  transition: color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.2s ease;
+}
+.lyric-line:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.75);
+}
+.lyric-line.active {
+  color: #fff;
+  transform: scale(1.02);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+}
+.lyric-line.past {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Chord chips */
+.chord-chip {
+  flex: 0 0 auto;
+  min-width: 60px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-3);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid transparent;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.chord-chip.current {
+  color: #000;
+  background: #fff;
+  transform: scale(1.15);
+  box-shadow: 0 6px 22px -6px rgba(0, 0, 0, 0.6);
+}
+
+/* Seekbar — Spotify style: white fill, green + thumb on hover */
+.seekbar {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: #4d4d4d;
+  cursor: pointer;
+}
+.seekbar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 4px;
+  background: #fff;
+  pointer-events: none;
+}
+.seekbar:hover .seekbar__fill {
+  background: var(--accent-2);
+}
+.seekbar__head {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+  pointer-events: none;
+}
+.seekbar:hover .seekbar__head {
+  opacity: 1;
+}
+
+/* Round transport buttons */
+.tbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.12s ease;
+}
+.tbtn:hover {
+  color: #fff;
+  transform: scale(1.06);
+}
+.tbtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.tbtn--play {
+  background: #fff;
+  color: #000;
+}
+.tbtn--play:hover {
+  color: #000;
+  transform: scale(1.06);
+}
+
+/* VU pulse for active stems */
+@keyframes vuPulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+}
+.vu-active {
+  animation: vuPulse 1.8s ease-in-out infinite;
+}
+
+/* Spinner for export */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.spin {
+  animation: spin 0.8s linear infinite;
+}
+
+/* Soft white glow on the provider names in the home intro line. */
+.brand-glow {
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.35), 0 0 2px rgba(255, 255, 255, 0.25);
+}

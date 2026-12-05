@@ -1,0 +1,34 @@
+# ---- Python / backend ----
+backend/.venv/
+backend/runtime/
+**/__pycache__/
+*.pyc
+
+# Downloaded/cached songs, stems, analysis, covers (user data + copyrighted audio)
+backend/library/
+
+# Bundled heavy binaries — users download their own (see README)
+backend/bin/
+
+# ---- Node / frontend ----
+node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- Secrets / local config ----
+# Vercel CLI writes a live OIDC token into .env.local — never commit it
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Personal live-server launcher (contains a private passcode); ship the .example instead
+start-live-server.bat
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.log
